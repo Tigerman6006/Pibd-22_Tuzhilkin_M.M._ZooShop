@@ -2,6 +2,7 @@
 using System;
 using System.Windows.Forms;
 using ZooShop;
+using ZooShop.Forms.Reports;
 
 namespace ZooShop
 {
@@ -88,6 +89,21 @@ namespace ZooShop
             object sender, EventArgs e)
         {
             OpenForm<SalesReportForm>();
+        }
+
+        private void btnDictionaryReportWord_Click(object sender, EventArgs e)
+        {
+            OpenForm<DictionaryReportForm>();
+        }
+
+        private void btnOperationsReportExcel_Click(object sender, EventArgs e)
+        {
+            OpenForm<OperationsReportForm>();
+        }
+
+        private void btnChartReportPDF_Click(object sender, EventArgs e)
+        {
+            OpenForm<ChartReportForm>();
         }
 
         private void btnExit_Click(object sender, EventArgs e)

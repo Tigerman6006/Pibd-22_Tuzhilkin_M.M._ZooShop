@@ -9,6 +9,8 @@ using System.Threading.Tasks;
 using ZooShop.Data;
 using ZooShop.Repositories.Interfaces;
 using ZooShop.Repositories.Stubs;
+using ZooShop.Services;
+using ZooShop.Forms.Reports;
 
 namespace ZooShop
 {
@@ -22,8 +24,16 @@ namespace ZooShop
 
             services.AddDbContext<DataContext>(options =>
                 options.UseNpgsql(connectionString));
-            
 
+            // Сервисы отчётов
+            services.AddTransient<DictionaryReportService>();
+            services.AddTransient<OperationsReportService>();
+            services.AddTransient<ChartReportService>();
+
+            // Формы отчётов
+            services.AddTransient<DictionaryReportForm>();
+            services.AddTransient<OperationsReportForm>();
+            services.AddTransient<ChartReportForm>();
             // Репозитории
             services.AddScoped<IProductCategoryRepository,
                 ProductCategoryRepositoryStub>();

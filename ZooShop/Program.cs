@@ -3,6 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Serilog;
 using ZooShop.Data;
+using PdfSharp.Fonts;
+using PdfSharp;
 
 namespace ZooShop
 {
@@ -11,6 +13,10 @@ namespace ZooShop
         [STAThread]
         static void Main()
         {
+            PdfSharpLicense.SetAgplLicense();
+
+            GlobalFontSettings.UseWindowsFontsUnderWindows = true;
+
             ApplicationConfiguration.Initialize();
 
             var configuration = new ConfigurationBuilder()

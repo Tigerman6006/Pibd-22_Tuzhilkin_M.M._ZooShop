@@ -34,7 +34,7 @@ namespace ZooShop.Entities
         {
             get { return expirationDate; }
             set { 
-                if(value < DateTime.Now)
+                if(value > DateTime.Now)
                 {
                     expirationDate = value;
                 }

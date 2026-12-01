@@ -68,6 +68,9 @@ namespace ZooShop
             salesToolStripMenuItem = new ToolStripMenuItem();
             reportToolStripMenuItem = new ToolStripMenuItem();
             salesReportsToolStripMenuItem = new ToolStripMenuItem();
+            dictionaryReportWordToolStripMenuItem = new ToolStripMenuItem();
+            operationsReportExcelToolStripMenuItem = new ToolStripMenuItem();
+            chartReportPDFToolStripMenuItem = new ToolStripMenuItem();
             grpDirectories.SuspendLayout();
             grpWarehouse.SuspendLayout();
             grpSales.SuspendLayout();
@@ -270,35 +273,35 @@ namespace ZooShop
             // directoryToolStripMenuItem
             // 
             directoryToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { productToolStripMenuItem, categoriesToolStripMenuItem, animalToolStripMenuItem, supplierToolStripMenuItem });
-            directoryToolStripMenuItem.Name = "справочникиToolStripMenuItem";
+            directoryToolStripMenuItem.Name = "directoryToolStripMenuItem";
             directoryToolStripMenuItem.Size = new Size(117, 24);
             directoryToolStripMenuItem.Text = "Справочники";
             // 
             // productToolStripMenuItem
             // 
             productToolStripMenuItem.Name = "productToolStripMenuItem";
-            productToolStripMenuItem.Size = new Size(224, 26);
+            productToolStripMenuItem.Size = new Size(178, 26);
             productToolStripMenuItem.Text = "Товары";
             productToolStripMenuItem.Click += btnProducts_Click;
             // 
             // categoriesToolStripMenuItem
             // 
             categoriesToolStripMenuItem.Name = "categoriesToolStripMenuItem";
-            categoriesToolStripMenuItem.Size = new Size(224, 26);
+            categoriesToolStripMenuItem.Size = new Size(178, 26);
             categoriesToolStripMenuItem.Text = "Категории";
             categoriesToolStripMenuItem.Click += btnCategories_Click;
             // 
             // animalToolStripMenuItem
             // 
             animalToolStripMenuItem.Name = "animalToolStripMenuItem";
-            animalToolStripMenuItem.Size = new Size(224, 26);
+            animalToolStripMenuItem.Size = new Size(178, 26);
             animalToolStripMenuItem.Text = "Животные";
             animalToolStripMenuItem.Click += btnAnimals_Click;
             // 
             // supplierToolStripMenuItem
             // 
             supplierToolStripMenuItem.Name = "supplierToolStripMenuItem";
-            supplierToolStripMenuItem.Size = new Size(224, 26);
+            supplierToolStripMenuItem.Size = new Size(178, 26);
             supplierToolStripMenuItem.Text = "Поставщики";
             supplierToolStripMenuItem.Click += btnSuppliers_Click;
             // 
@@ -332,7 +335,7 @@ namespace ZooShop
             // 
             // reportToolStripMenuItem
             // 
-            reportToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesReportsToolStripMenuItem });
+            reportToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { salesReportsToolStripMenuItem, dictionaryReportWordToolStripMenuItem, operationsReportExcelToolStripMenuItem, chartReportPDFToolStripMenuItem });
             reportToolStripMenuItem.Name = "reportToolStripMenuItem";
             reportToolStripMenuItem.Size = new Size(73, 24);
             reportToolStripMenuItem.Text = "Отчеты";
@@ -340,9 +343,30 @@ namespace ZooShop
             // salesReportsToolStripMenuItem
             // 
             salesReportsToolStripMenuItem.Name = "salesReportsToolStripMenuItem";
-            salesReportsToolStripMenuItem.Size = new Size(228, 26);
+            salesReportsToolStripMenuItem.Size = new Size(312, 26);
             salesReportsToolStripMenuItem.Text = "Отчеты о продажах";
             salesReportsToolStripMenuItem.Click += btnSalesReport_Click;
+            // 
+            // dictionaryReportWordToolStripMenuItem
+            // 
+            chartReportPDFToolStripMenuItem.Name = "chartReportPDFToolStripMenuItem";
+            dictionaryReportWordToolStripMenuItem.Size = new Size(312, 26);
+            dictionaryReportWordToolStripMenuItem.Text = "Выгрузка справочников в Word";
+            dictionaryReportWordToolStripMenuItem.Click += btnDictionaryReportWord_Click;
+            // 
+            // operationsReportExcelToolStripMenuItem
+            // 
+            operationsReportExcelToolStripMenuItem.Name = "operationsReportExcelToolStripMenuItem";
+            operationsReportExcelToolStripMenuItem.Size = new Size(312, 26);
+            operationsReportExcelToolStripMenuItem.Text = "Выгрузка операций в Excel";
+            operationsReportExcelToolStripMenuItem.Click += btnOperationsReportExcel_Click;
+            // 
+            // chartReportPDFToolStripMenuItem
+            // 
+            chartReportPDFToolStripMenuItem.Name = "chartReportPDFToolStripMenuItem";
+            chartReportPDFToolStripMenuItem.Size = new Size(312, 26);
+            chartReportPDFToolStripMenuItem.Text = "Диаграмма в PDF";
+            chartReportPDFToolStripMenuItem.Click += btnChartReportPDF_Click;
             // 
             // MainForm
             // 
@@ -386,5 +410,8 @@ namespace ZooShop
         private ToolStripMenuItem salesToolStripMenuItem;
         private ToolStripMenuItem reportToolStripMenuItem;
         private ToolStripMenuItem salesReportsToolStripMenuItem;
+        private ToolStripMenuItem dictionaryReportWordToolStripMenuItem;
+        private ToolStripMenuItem operationsReportExcelToolStripMenuItem;
+        private ToolStripMenuItem chartReportPDFToolStripMenuItem;
     }
 }

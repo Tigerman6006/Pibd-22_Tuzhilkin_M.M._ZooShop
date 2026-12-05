@@ -63,6 +63,18 @@ namespace ZooShop.Builders
 
             var table = new Table();
 
+            var tableProperties = new TableProperties(
+                new TableWidth
+                {
+                    Width = "5000",
+                    Type = TableWidthUnitValues.Pct
+                },
+                new TableLayout
+                {
+                    Type = TableLayoutValues.Fixed
+                }
+            );
+
             var borders = new TableBorders(
                 new TopBorder
                 {
@@ -96,19 +108,8 @@ namespace ZooShop.Builders
                 }
             );
 
-            table.AppendChild(
-                new TableProperties(borders)
-            );
-
-            var firstColumn = data.Columns.First();
-
-            var otherColumns = data.Columns
-                .Skip(1)
-                .Select(column => column.Name);
-
-            var headers = new[] { firstColumn.Name }
-                .Concat(otherColumns)
-                .ToList();
+            tableProperties.Append(borders);
+            table.AppendChild(tableProperties);
 
             var grid = new TableGrid();
 
@@ -125,10 +126,15 @@ namespace ZooShop.Builders
 
             var headerRow = new TableRow();
 
-            foreach (var header in headers)
+            for (int i = 0; i < data.Columns.Count; i++)
             {
                 headerRow.Append(
-                    CreateCell(header, true));
+                    CreateCell(
+                        data.Columns[i].Name,
+                        true,
+                        data.Columns[i].Width
+                    )
+                );
             }
 
             table.Append(headerRow);
@@ -137,10 +143,15 @@ namespace ZooShop.Builders
             {
                 var tableRow = new TableRow();
 
-                foreach (var value in row)
+                for (int i = 0; i < row.Count; i++)
                 {
                     tableRow.Append(
-                        CreateCell(value?.ToString() ?? "", false));
+                        CreateCell(
+                            row[i]?.ToString() ?? "",
+                            false,
+                            data.Columns[i].Width
+                        )
+                    );
                 }
 
                 table.Append(tableRow);
@@ -151,7 +162,10 @@ namespace ZooShop.Builders
             return this;
         }
 
-        private TableCell CreateCell(string text, bool bold)
+        private TableCell CreateCell(
+            string text,
+            bool bold,
+            double width)
         {
             var runProperties = new RunProperties();
 
@@ -169,7 +183,8 @@ namespace ZooShop.Builders
                 new TableCellProperties(
                     new TableCellWidth
                     {
-                        Type = TableWidthUnitValues.Auto
+                        Width = (width * 1000).ToString(),
+                        Type = TableWidthUnitValues.Dxa
                     }),
                 new Paragraph(run)
             );
@@ -187,4 +202,3 @@ namespace ZooShop.Builders
         }
     }
 }
-

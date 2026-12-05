@@ -41,7 +41,6 @@ namespace ZooShop.Services
             table.Columns.Add(new ReportColumn("Получено, шт.", 2));
             table.Columns.Add(new ReportColumn("Сумма закупки", 2));
 
-            // Продажи
             var sales = await _context.SaleItems
                 .AsNoTracking()
                 .Include(x => x.Sale)

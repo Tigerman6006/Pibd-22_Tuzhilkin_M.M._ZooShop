@@ -139,7 +139,6 @@ namespace ZooShop.Forms.Reports
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
 
-                    return;
                 }
 
                 using (ExcelBuilder builder =
